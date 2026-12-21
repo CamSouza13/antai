@@ -63,19 +63,55 @@ gate.onsubmit=async e=>{
   gateStatus.textContent=err.name==='OperationError'?'That code didn’t work.':'Couldn’t check the code. Try again.';code.select()
  }finally{busy=false}
 };
-// Any trip, plan or event button fills in the signup form it links to.
-const trips=[...document.querySelectorAll('#trips li a')];
-const show=a=>trips.forEach(t=>t.classList.toggle('on',t===a));
-trips.forEach(a=>{a.onpointerenter=a.onfocus=()=>show(a)});show(trips[0]);
-const signup=el('signup'),signupStatus=el('signup-status');
-document.querySelectorAll('[data-interest]').forEach(b=>b.addEventListener('click',()=>{el('interest').value=b.dataset.interest}));
+const signup=el('signup'),signupStatus=el('signup-status'),chips=el('chips');
+const tripButtons=[...document.querySelectorAll('[data-trip]')];
+const interests=['Masquerade','Local meetups','Local plan','Explorer plan','Expeditionist plan',...tripButtons.map(b=>b.dataset.trip)];
+for(const name of interests){
+ const label=document.createElement('label'),box=document.createElement('input'),text=document.createElement('span');
+ box.type='checkbox';box.name='interest';box.value=name;text.textContent=name;label.append(box,text);chips.append(label)
+}
+const chip=name=>[...chips.querySelectorAll('input')].find(b=>b.value===name);
+// Trip cards and the form's chips are two views of the same choice.
+function syncTrips(){
+ const chosen=tripButtons.filter(b=>{const on=chip(b.dataset.trip).checked;b.setAttribute('aria-pressed',on);return on});
+ const note=el('picked');note.textContent='';
+ if(chosen.length){const a=document.createElement('a');a.href='#join';a.textContent='Tell us you’re in';note.append(chosen.map(b=>b.dataset.trip).join(', ')+'. ',a)}
+}
+tripButtons.forEach(b=>b.onclick=()=>{const c=chip(b.dataset.trip);c.checked=!c.checked;syncTrips()});
+chips.onchange=syncTrips;
+document.querySelectorAll('[data-interest]').forEach(b=>b.addEventListener('click',()=>{
+ const name=b.dataset.interest;
+ if(name.endsWith(' plan'))interests.filter(i=>i.endsWith(' plan')).forEach(i=>{chip(i).checked=false});
+ chip(name).checked=true
+}));
+
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(tab){tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;el(t.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
+
+el('send').onclick=async()=>{
+ const url='https://camsouza13.github.io/antai/#next',text='Masquerade on the Bay. Friday, January 15. You’re coming.';
+ try{
+  if(navigator.share)await navigator.share({title:'Masquerade on the Bay',text,url});
+  else{await navigator.clipboard.writeText(text+' '+url);el('send-status').textContent='Link copied'}
+ }catch(err){if(err.name!=='AbortError')el('send-status').textContent=url}
+};
+
+// The event bar shows between the event and the form, and retires itself after the night.
+const ticket=el('ticket'),left=Math.ceil((Date.parse('2027-01-15T19:00:00-08:00')-Date.now())/864e5);
+if(left>0){
+ ticket.hidden=false;el('days').textContent=' '+(left===1?'1 day left':left+' days left');
+ const seen=new Set([door]),watch=new IntersectionObserver(list=>{list.forEach(i=>i.isIntersecting?seen.add(i.target):seen.delete(i.target));ticket.classList.toggle('show',!seen.size)},{rootMargin:'-20% 0px'});
+ [door,el('about'),el('next'),el('join'),document.querySelector('footer')].forEach(s=>watch.observe(s))
+}
+
 // Opens a ready-to-send email, with a copy button for anyone without a mail app.
 signup.onsubmit=e=>{
  e.preventDefault();
- const data=Object.fromEntries(new FormData(signup));
- const note=['Name: '+data.name,'Email: '+data.email,data.phone&&'Phone: '+data.phone,'Interested in: '+data.interest,data.message&&'\n'+data.message].filter(Boolean).join('\n');
+ const data=new FormData(signup),want=data.getAll('interest').join(', ')||'Whatever’s next',contact=data.get('contact').trim();
+ const note=['Name: '+data.get('name'),'Email: '+data.get('email'),contact&&'Instagram or phone: '+contact,'In for: '+want].filter(Boolean).join('\n');
  const address='antaisocialclub@gmail.com';
- location.href='mailto:'+address+'?subject='+encodeURIComponent('Count me in: '+data.interest)+'&body='+encodeURIComponent(note);
+ location.href='mailto:'+address+'?subject='+encodeURIComponent('Count me in')+'&body='+encodeURIComponent(note);
  signupStatus.textContent='Your note is ready in your email app. Hit send and you’re in. Nothing opened? Send it to '+address+'. ';
  const copy=document.createElement('button');copy.type='button';copy.textContent='Copy note';
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(note);copy.textContent='Copied'}catch{copy.textContent='Couldn’t copy'}};
