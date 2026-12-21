@@ -5,13 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <title>ΛNTΛI | Get back to reality</title>
-<meta name="description" content="ΛNTΛI brings people together to get off their phones and get outside.">
+<meta name="description" content="ΛNTΛI is a SoCal based club that gets people off their phones and outside. Come alone. Leave with people you’ll see again.">
+<link rel="canonical" href="https://camsouza13.github.io/antai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ΛNTΛI">
+<meta property="og:title" content="ΛNTΛI | Get back to reality">
+<meta property="og:description" content="ΛNTΛI is a SoCal based club that gets people off their phones and outside. Come alone. Leave with people you’ll see again.">
+<meta property="og:url" content="https://camsouza13.github.io/antai/">
+<meta property="og:image" content="https://camsouza13.github.io/antai/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Surfers carrying boards at sunset under the words Get back to reality">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="assets/antai-hand-gold.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="door">
 <button id="palm" aria-label="Antai. Tap to explore. Hold two seconds or press Shift Enter for the private entrance."></button>
+<button id="cue" type="button">Tap to enter</button>
 <form id="gate" inert>
 <h1 tabindex="-1">Black Envelope Club</h1>
 <p>Invite only</p>
@@ -24,10 +37,11 @@
 <div id="public">
 <section id="about" class="scene" data-scene="0">
 <div class="film"><div></div><div></div><div></div></div>
-<div class="rail"><button class="mark" aria-label="Back to the hand">ΛNTΛI</button><a href="#membership" class="line">Membership ↓</a></div>
+<div class="rail"><button class="mark" aria-label="Back to the hand">ΛNTΛI</button><nav aria-label="Main"><a href="#next">Next up</a><a href="#trips">Trips</a><a href="#membership">Membership</a><a href="#join">Join</a></nav><a href="#join" class="line mobile-join">Join ↓</a></div>
 <div class="intro">
 <h1 tabindex="-1">Get back<br>to reality.</h1>
-<p>ΛNTΛI brings people together to get off their phones and get outside. We set a time and a place. Come alone. Leave with people you’ll see again.</p>
+<small class="place">SoCal based</small>
+<p>We get people off their phones and outside. We set a time and a place. Come alone. Leave with people you’ll see again.</p>
 </div>
 <div class="strip" aria-label="A day with Antai">
 <button aria-pressed="true"><time>05:42</time>First light</button>
@@ -40,39 +54,88 @@
 <p>We’ve all got a friend who says “we should do that.” We’re the ones who say “Saturday. Six. I’ll pick you up.”</p>
 <p>It starts with a paddle before work, a trail you’ve never taken or a bonfire where you know nobody. The whole point is what happens next time, when you’re the one making the call.</p>
 <a class="line" href="#membership">What’s your excuse? ↓</a></section>
+<section id="next">
+<img src="assets/san-diego-bay.jpg" alt="San Diego skyline and a lit boat on the bay at night" loading="lazy">
+<div class="next-body">
+<small>Next up &nbsp; / &nbsp; Flagship 001</small>
+<h2>Masquerade<br>on the bay.</h2>
+<p>Our first flagship event. One yacht, 100+ people in masks and a night on the water with Catching Honey. Come alone if you want. Half the fun is not knowing who you’re talking to.</p>
+<dl><div><dt>Date</dt><dd>Friday, January 15, 2027</dd></div><div><dt>Time</dt><dd>7 to 10 pm</dd></div><div><dt>Where</dt><dd>San Diego Bay</dd></div><div><dt>Wear</dt><dd>A mask, and a layer for the deck</dd></div></dl>
+<a href="#join" class="primary" data-interest="Masquerade on the bay, January 15">Get on the list ↓</a>
+<p class="fine">The list gets ticket details and the boarding spot first.</p>
+</div>
+<img class="mask" src="assets/mask.jpg" alt="Person wearing a red lace masquerade mask" loading="lazy">
+</section>
+<section id="trips">
+<small>ΛNTΛI &nbsp; / &nbsp; Trips</small>
+<h2>Then we go<br>further.</h2>
+<p>These are the trips we’re planning. Pick the one you’d say yes to. We set dates around the people who do.</p>
+<div class="trip-grid">
+<a class="trip" href="#join" data-interest="Trip: Big Bear"><img src="assets/trip-big-bear.jpg" alt="Person holding a snowboard on a snowy slope at Big Bear" loading="lazy" style="object-position:50% 60%"><span><small>Snow weekend</small><b>Big Bear</b><em>A cabin, two days on snow and one long dinner.</em></span></a>
+<a class="trip" href="#join" data-interest="Trip: Catalina"><img src="assets/trip-catalina.jpg" alt="Friends on the deck of a sailboat off Catalina" loading="lazy" style="object-position:40% 60%"><span><small>Weekend sail</small><b>Catalina</b><em>Sail over, swim off the boat, sleep aboard.</em></span></a>
+<a class="trip" href="#join" data-interest="Trip: Joshua Tree"><img src="assets/trip-joshua-tree.jpg" alt="Low sun behind a Joshua tree" loading="lazy" style="object-position:50% 40%"><span><small>Climb and camp</small><b>Joshua Tree</b><em>On the rock all day. Around the fire all night.</em></span></a>
+<a class="trip" href="#join" data-interest="Trip: Oahu"><img src="assets/trip-oahu.jpg" alt="Surfer in a wave on the North Shore of Oahu" loading="lazy" style="object-position:50% 50%"><span><small>Surf week</small><b>Oahu</b><em>Up at dawn, in the water twice a day.</em></span></a>
+<a class="trip" href="#join" data-interest="Trip: Tofino, BC"><img src="assets/trip-tofino.jpg" alt="Three surfers walking the beach in Tofino" loading="lazy" style="object-position:50% 80%"><span><small>Surf week</small><b>Tofino, BC</b><em>Cold water, empty beaches, hot springs on the day off.</em></span></a>
+<a class="trip" href="#join" data-interest="Trip: Lake Tahoe"><img src="assets/trip-tahoe.jpg" alt="Clear water and boulders at Lake Tahoe" loading="lazy" style="object-position:50% 50%"><span><small>Summer week</small><b>Lake Tahoe</b><em>Wakesurf in the morning. Via ferrata in the afternoon.</em></span></a>
+<a class="trip" href="#join" data-interest="Trip: Nantucket"><img src="assets/trip-nantucket.jpg" alt="Lighthouse and boardwalk on Nantucket" loading="lazy" style="object-position:50% 40%"><span><small>Fourth of July</small><b>Nantucket</b><em>One house, one crew and a day under sail.</em></span></a>
+<a class="trip" href="#join" data-interest="Trip: Caribbean"><img src="assets/trip-caribbean.jpg" alt="Catamaran anchored off a beach in the Grenadines" loading="lazy" style="object-position:50% 50%"><span><small>A week aboard</small><b>Caribbean</b><em>Live on a sailboat. Dive, swim, move to the next island.</em></span></a>
+</div>
+</section>
 <section id="membership">
 <small>ΛNTΛI &nbsp; / &nbsp; Membership</small><h2>Get out there.</h2>
 <div class="tiers">
 <article><small>01 &nbsp; / &nbsp; Connection</small><h3>The Local</h3><strong>$20</strong> once · lifetime
 <p>Get off your ass.</p>
 <ul><li>Private community access</li><li>Local meetups, hikes and bonfires</li><li>Monthly social gatherings</li><li>Access to paid experiences</li><li>Partner discounts</li></ul>
-<button class="primary" data-plan="Local · $20 once">Choose Local ↗</button></article>
+<a href="#join" class="primary" data-interest="Membership: The Local">Choose Local ↓</a></article>
 <article><small>02 &nbsp; / &nbsp; Exploration</small><h3>The Explorer</h3><strong>$39</strong> / month
 <p>Make better stories.</p>
 <ul><li>Everything in Local</li><li>Monthly workshops and organized weekends</li><li>15% off paid experiences</li><li>72-hour booking priority</li><li>Quarterly guest pass</li><li>$10 monthly expedition credit</li><li>Exclusive merch access</li></ul>
-<button class="primary" data-plan="Explorer · $39/month">Choose Explorer ↗</button></article>
+<a href="#join" class="primary" data-interest="Membership: The Explorer">Choose Explorer ↓</a></article>
 <article><small>03 &nbsp; / &nbsp; Expedition</small><h3>The Expeditionist</h3><strong>$89</strong> / month
 <p>Go further.</p>
 <ul><li>Explorer benefits with upgraded perks</li><li>International expedition access</li><li>20% off paid experiences</li><li>Seven-day booking priority</li><li>Monthly guest pass</li><li>$30 monthly expedition credit</li><li>Annual gathering and limited-edition gift</li><li>A say in expedition planning</li></ul>
-<button class="primary" data-plan="Expeditionist · $89/month">Choose Expeditionist ↗</button></article>
+<a href="#join" class="primary" data-interest="Membership: The Expeditionist">Choose Expeditionist ↓</a></article>
 </div>
 <p>Proposed launch pricing. Trips and ticketed events cost extra unless listed as included. Higher-tier discounts and credits replace those in the previous tier.</p>
 </section>
-<footer><button class="mark" aria-label="Return to the hand">ΛNTΛI</button><a href="#door">Back to top ↑</a></footer>
+<section id="faq">
+<h2>Before<br>you ask.</h2>
+<div>
+<details open><summary>Can I come alone?</summary><p>Yes. That’s the point. Someone meets you when you get there and introduces you around.</p></details>
+<details><summary>Do I need experience?</summary><p>It depends on the day. We tell you the level before you say yes, so you’re never the only one figuring it out.</p></details>
+<details><summary>What about gear?</summary><p>Bring your own if you have it. If you’d need to rent something, we tell you what and where ahead of time.</p></details>
+<details><summary>What costs extra?</summary><p>Local meetups come with membership. Trips and ticketed events cost extra unless we say they’re included. Rentals and transport are on you.</p></details>
+<details><summary>What if the weather turns?</summary><p>If it isn’t safe, we move it. Everyone who’s coming gets a message.</p></details>
+<details><summary>Where are you?</summary><p>We’re SoCal based and starting in San Diego. Trips go further.</p></details>
+</div>
+</section>
+<section id="join">
+<div><small>ΛNTΛI &nbsp; / &nbsp; Join</small>
+<h2>What’s your<br>excuse?</h2>
+<p>Tell us who you are and what you’d show up for. A real person writes back.</p></div>
+<form id="signup" action="https://formsubmit.co/antaisocialclub@gmail.com" method="post">
+<label>Your name<input name="name" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
+<label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+<label>Phone <em>Optional</em><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+<label>I’m interested in<select name="interest" id="interest"><option>Just keep me posted</option><option>Masquerade on the bay, January 15</option><option>Local meetups</option><option>Membership: The Local</option><option>Membership: The Explorer</option><option>Membership: The Expeditionist</option><option>Trip: Big Bear</option><option>Trip: Catalina</option><option>Trip: Joshua Tree</option><option>Trip: Oahu</option><option>Trip: Tofino, BC</option><option>Trip: Lake Tahoe</option><option>Trip: Nantucket</option><option>Trip: Caribbean</option></select></label>
+<label>What do you want to go do? <em>Optional</em><textarea name="message" rows="2" maxlength="500"></textarea></label>
+<input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="_subject" value="New ANTAI signup">
+<input type="hidden" name="_template" value="table">
+<button class="primary">Count me in <span>→</span></button>
+<p class="fine">Signing up is free and nothing is charged here. See our <a href="privacy.html">privacy note</a>.</p>
+<p role="status" id="signup-status"></p>
+</form>
+</section>
+<footer class="site-foot">
+<img src="assets/antai-lockup-gold.svg" alt="ΛNTΛI" width="150" height="102">
+<div><small>Go</small><a href="#next">Next up</a><a href="#trips">Trips</a><a href="#membership">Membership</a><a href="#faq">Questions</a><a href="#join">Join</a></div>
+<div><small>Talk to us</small><a href="mailto:antaisocialclub@gmail.com">antaisocialclub@gmail.com</a><a href="https://www.instagram.com/antaisocialclub/" rel="noopener" target="_blank">@antaisocialclub</a><span>SoCal based</span></div>
+<div><small>Fine print</small><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><span>Photos via Unsplash</span></div>
+<p>© 2026 ΛNTΛI. Get back to reality. Leave the places we gather better than we found them.</p>
+</footer>
 </div>
 <div id="club" hidden></div>
-<dialog id="invite" aria-labelledby="request-title"><button class="close" aria-label="Close">×</button>
-<small></small>
-<h3 id="request-title">Membership interest</h3>
-<form id="request"><p>Prepare a message for ΛNTΛI. No sign-up or payment happens here.</p>
-<label>Your name<input name="guest" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
-<label>Email<input name="email" type="email" required autocomplete="email" maxlength="160"></label>
-<label>Where do you want to get outside? <em>Optional</em><textarea name="note" rows="2" maxlength="360"></textarea></label>
-<button class="primary">Preview your note <span>→</span></button>
-</form>
-<div id="draft" hidden><p>Copy and send this to your ΛNTΛI contact. Nothing has been sent or charged.</p>
-<textarea id="message" aria-label="Membership message" rows="8" readonly></textarea>
-<button id="copy" class="primary">Copy note <span>↗</span></button> <button class="line" id="edit">Edit</button><p role="status" id="status"></p></div>
-</dialog>
 <script src="site.js"></script>
 </body></html>

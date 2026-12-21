@@ -21,6 +21,7 @@ palm.onpointerdown=e=>{
 };
 palm.onpointerup=palm.onpointercancel=palm.onlostpointercapture=cancel;
 palm.oncontextmenu=e=>e.preventDefault();
+el('cue').onclick=()=>palm.click();
 palm.onclick=e=>{
  if(held){held=false;return}
  if(door.classList.contains('open')){closeGate();return}
@@ -51,7 +52,7 @@ gate.onsubmit=async e=>{
   const page=await unlock(code.value.toUpperCase().replace(/[^A-Z0-9]/g,''));
   if(!door.classList.contains('open'))return;
   if(!opened){
-   const style=document.createElement('style');style.textContent=page.css;document.head.append(style);
+   const style=document.createElement('style');style.textContent=page.css;document.head.prepend(style);
    club.innerHTML=page.html;
    const script=document.createElement('script');script.textContent=page.js;document.body.append(script);
    club.querySelectorAll('.mark').forEach(b=>b.onclick=closeGate);opened=true
@@ -66,27 +67,24 @@ const scenes=[...document.querySelectorAll('.strip button')];
 scenes.forEach((b,i)=>b.onclick=()=>{
  el('about').dataset.scene=i; scenes.forEach(x=>x.setAttribute('aria-pressed',x===b))
 });
-let plan='';
-document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
- plan=b.dataset.plan;
- el('invite').querySelector('small').textContent=plan;
- form.reset();draft.hidden=true;form.hidden=false;el('invite').showModal()
-});
-document.querySelectorAll('dialog').forEach(d=>{
- d.querySelector('.close').onclick=()=>d.close();
- d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
-});
-const form=el('request'),draft=el('draft'),message=el('message');
-form.onsubmit=e=>{
+// Any trip, plan or event button fills in the signup form it links to.
+const signup=el('signup'),signupStatus=el('signup-status');
+document.querySelectorAll('[data-interest]').forEach(b=>b.addEventListener('click',()=>{el('interest').value=b.dataset.interest}));
+signup.onsubmit=async e=>{
  e.preventDefault();
- const data=new FormData(form),get=k=>data.get(k).trim();
- message.value=['ΛNTΛI / Membership','I’m interested in '+plan+'.',get('note'),get('guest')+'\n'+get('email')].filter(Boolean).join('\n\n');
- draft.hidden=false;form.hidden=true;el('status').textContent='';el('copy').focus()
-};
-el('edit').onclick=()=>{form.hidden=false;draft.hidden=true;form.elements.guest.focus()};
-el('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText(message.value);el('status').textContent='Copied. Send the note to your ΛNTΛI contact.'}
- catch{message.focus();message.select();el('status').textContent='Your note is selected. Use Copy to take it with you.'}
+ const button=signup.querySelector('button'),data=Object.fromEntries(new FormData(signup));
+ if(data._honey)return;
+ button.disabled=true;signupStatus.textContent='Sending…';
+ try{
+  const response=await fetch(signup.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+  const result=await response.json();
+  if(!response.ok||String(result.success)!=='true')throw new Error(result.message||response.status);
+  signup.reset();signupStatus.textContent='You’re in. We’ll write back soon.'
+ }catch{
+  const body=encodeURIComponent(['Name: '+data.name,'Email: '+data.email,data.phone&&'Phone: '+data.phone,'Interested in: '+data.interest,data.message].filter(Boolean).join('\n'));
+  signupStatus.textContent='That didn’t send. ';
+  const link=document.createElement('a');link.href='mailto:antaisocialclub@gmail.com?subject=Count%20me%20in&body='+body;link.textContent='Email us instead.';signupStatus.append(link)
+ }finally{button.disabled=false}
 };
 
 if(location.hash==='#club')openGate();
