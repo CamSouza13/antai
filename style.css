@@ -137,8 +137,7 @@ select{font:inherit;font-size:16px;display:block;width:100%;padding:10px 24px 10
 select option{color:#111;background:#fff}
 input:focus,textarea:focus,select:focus{outline:0;border-color:var(--gold)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.trap{position:absolute;left:-9999px;width:1px}
-#signup button[disabled]{opacity:.5}#signup-status{margin:16px 0 0;color:var(--gold)}#signup-status a{text-decoration:underline}
+#signup-status{margin:16px 0 0;color:var(--gold)}#signup-status .line{margin-top:10px;display:flex;width:max-content}
 footer.site-foot{height:auto;display:grid;grid-template-columns:1.5fr 1fr 1.3fr 1fr;gap:44px 4vw;align-items:start;padding:70px var(--edge) 34px;border-top:1px solid #24221e}
 .site-foot div{display:grid;gap:13px;justify-items:start}.site-foot small{margin-bottom:5px}
 footer.site-foot a,.site-foot span{font:400 15px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#cfcdc6}

@@ -70,21 +70,17 @@ scenes.forEach((b,i)=>b.onclick=()=>{
 // Any trip, plan or event button fills in the signup form it links to.
 const signup=el('signup'),signupStatus=el('signup-status');
 document.querySelectorAll('[data-interest]').forEach(b=>b.addEventListener('click',()=>{el('interest').value=b.dataset.interest}));
-signup.onsubmit=async e=>{
+// Opens a ready-to-send email, with a copy button for anyone without a mail app.
+signup.onsubmit=e=>{
  e.preventDefault();
- const button=signup.querySelector('button'),data=Object.fromEntries(new FormData(signup));
- if(data._honey)return;
- button.disabled=true;signupStatus.textContent='Sending…';
- try{
-  const response=await fetch(signup.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-  const result=await response.json();
-  if(!response.ok||String(result.success)!=='true')throw new Error(result.message||response.status);
-  signup.reset();signupStatus.textContent='You’re in. We’ll write back soon.'
- }catch{
-  const body=encodeURIComponent(['Name: '+data.name,'Email: '+data.email,data.phone&&'Phone: '+data.phone,'Interested in: '+data.interest,data.message].filter(Boolean).join('\n'));
-  signupStatus.textContent='That didn’t send. ';
-  const link=document.createElement('a');link.href='mailto:antaisocialclub@gmail.com?subject=Count%20me%20in&body='+body;link.textContent='Email us instead.';signupStatus.append(link)
- }finally{button.disabled=false}
+ const data=Object.fromEntries(new FormData(signup));
+ const note=['Name: '+data.name,'Email: '+data.email,data.phone&&'Phone: '+data.phone,'Interested in: '+data.interest,data.message&&'\n'+data.message].filter(Boolean).join('\n');
+ const address='antaisocialclub@gmail.com';
+ location.href='mailto:'+address+'?subject='+encodeURIComponent('Count me in: '+data.interest)+'&body='+encodeURIComponent(note);
+ signupStatus.textContent='Your note is ready in your email app. Hit send and you’re in. Nothing opened? Send it to '+address+'. ';
+ const copy=document.createElement('button');copy.type='button';copy.className='line';copy.textContent='Copy note';
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(note);copy.textContent='Copied'}catch{copy.textContent='Couldn’t copy'}};
+ signupStatus.append(copy)
 };
 
 if(location.hash==='#club')openGate();
