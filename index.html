@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>ΛNTΛI | Get back to reality</title>
+<meta name="description" content="ΛNTΛI brings people together to get off their phones and get outside.">
+<link rel="icon" type="image/svg+xml" href="assets/antai-hand-gold.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="door">
+<button id="palm" aria-label="Antai. Tap to explore. Hold two seconds or press Shift Enter for the private entrance."></button>
+<form id="gate" inert>
+<h1 tabindex="-1">Black Envelope Club</h1>
+<p>Invite only</p>
+<div class="code"><input id="code" aria-label="Access code" placeholder="Access code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required>
+<button aria-label="Enter with access code">Enter</button></div>
+<p role="status" id="gate-status"></p>
+<button type="button" class="line" id="gate-back">Back</button>
+</form>
+</div>
+<div id="public">
+<section id="about" class="scene" data-scene="0">
+<div class="film"><div></div><div></div><div></div></div>
+<div class="rail"><button class="mark" aria-label="Back to the hand">ΛNTΛI</button><a href="#membership" class="line">Membership ↓</a></div>
+<div class="intro">
+<h1 tabindex="-1">Get back<br>to reality.</h1>
+<p>ΛNTΛI brings people together to get off their phones and get outside. We set a time and a place. Come alone. Leave with people you’ll see again.</p>
+</div>
+<div class="strip" aria-label="A day with Antai">
+<button aria-pressed="true"><time>05:42</time>First light</button>
+<button aria-pressed="false"><time>14:16</time>Ridgeline</button>
+<button aria-pressed="false"><time>22:08</time>After dark</button>
+</div>
+</section>
+<section class="manifest"><small>ΛNTΛI &nbsp; / &nbsp; The idea</small>
+<h2>Full group chat.<br>Empty weekend.</h2>
+<p>We’ve all got a friend who says “we should do that.” We’re the ones who say “Saturday. Six. I’ll pick you up.”</p>
+<p>It starts with a paddle before work, a trail you’ve never taken or a bonfire where you know nobody. The whole point is what happens next time, when you’re the one making the call.</p>
+<a class="line" href="#membership">What’s your excuse? ↓</a></section>
+<section id="membership">
+<small>ΛNTΛI &nbsp; / &nbsp; Membership</small><h2>Get out there.</h2>
+<div class="tiers">
+<article><small>01 &nbsp; / &nbsp; Connection</small><h3>The Local</h3><strong>$20</strong> once · lifetime
+<p>Get off your ass.</p>
+<ul><li>Private community access</li><li>Local meetups, hikes and bonfires</li><li>Monthly social gatherings</li><li>Access to paid experiences</li><li>Partner discounts</li></ul>
+<button class="primary" data-plan="Local · $20 once">Choose Local ↗</button></article>
+<article><small>02 &nbsp; / &nbsp; Exploration</small><h3>The Explorer</h3><strong>$39</strong> / month
+<p>Make better stories.</p>
+<ul><li>Everything in Local</li><li>Monthly workshops and organized weekends</li><li>15% off paid experiences</li><li>72-hour booking priority</li><li>Quarterly guest pass</li><li>$10 monthly expedition credit</li><li>Exclusive merch access</li></ul>
+<button class="primary" data-plan="Explorer · $39/month">Choose Explorer ↗</button></article>
+<article><small>03 &nbsp; / &nbsp; Expedition</small><h3>The Expeditionist</h3><strong>$89</strong> / month
+<p>Go further.</p>
+<ul><li>Explorer benefits with upgraded perks</li><li>International expedition access</li><li>20% off paid experiences</li><li>Seven-day booking priority</li><li>Monthly guest pass</li><li>$30 monthly expedition credit</li><li>Annual gathering and limited-edition gift</li><li>A say in expedition planning</li></ul>
+<button class="primary" data-plan="Expeditionist · $89/month">Choose Expeditionist ↗</button></article>
+</div>
+<p>Proposed launch pricing. Trips and ticketed events cost extra unless listed as included. Higher-tier discounts and credits replace those in the previous tier.</p>
+</section>
+<footer><button class="mark" aria-label="Return to the hand">ΛNTΛI</button><a href="#door">Back to top ↑</a></footer>
+</div>
+<div id="club" hidden></div>
+<dialog id="invite" aria-labelledby="request-title"><button class="close" aria-label="Close">×</button>
+<small></small>
+<h3 id="request-title">Membership interest</h3>
+<form id="request"><p>Prepare a message for ΛNTΛI. No sign-up or payment happens here.</p>
+<label>Your name<input name="guest" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
+<label>Email<input name="email" type="email" required autocomplete="email" maxlength="160"></label>
+<label>Where do you want to get outside? <em>Optional</em><textarea name="note" rows="2" maxlength="360"></textarea></label>
+<button class="primary">Preview your note <span>→</span></button>
+</form>
+<div id="draft" hidden><p>Copy and send this to your ΛNTΛI contact. Nothing has been sent or charged.</p>
+<textarea id="message" aria-label="Membership message" rows="8" readonly></textarea>
+<button id="copy" class="primary">Copy note <span>↗</span></button> <button class="line" id="edit">Edit</button><p role="status" id="status"></p></div>
+</dialog>
+<script src="site.js"></script>
+</body></html>
