@@ -66,10 +66,11 @@ gate.onsubmit=async e=>{
 const signup=el('signup'),signupStatus=el('signup-status'),chips=el('chips');
 const tripButtons=[...document.querySelectorAll('[data-trip]')];
 const interests=['Masquerade','Local meetups','Local plan','Explorer plan','Expeditionist plan',...tripButtons.map(b=>b.dataset.trip)];
-for(const name of interests){
+function addChip(name){
  const label=document.createElement('label'),box=document.createElement('input'),text=document.createElement('span');
- box.type='checkbox';box.name='interest';box.value=name;text.textContent=name;label.append(box,text);chips.append(label)
+ box.type='checkbox';box.name='interest';box.value=name;text.textContent=name;label.append(box,text);chips.append(label);return box
 }
+interests.forEach(addChip);
 const chip=name=>[...chips.querySelectorAll('input')].find(b=>b.value===name);
 // Trip cards and the form's chips are two views of the same choice.
 function syncTrips(){
@@ -77,8 +78,8 @@ function syncTrips(){
  const note=el('picked');note.textContent='';
  if(chosen.length){const a=document.createElement('a');a.href='#join';a.textContent='Tell us you’re in';note.append(chosen.map(b=>b.dataset.trip).join(', ')+'. ',a)}
 }
-tripButtons.forEach(b=>b.onclick=()=>{const c=chip(b.dataset.trip);c.checked=!c.checked;syncTrips()});
-chips.onchange=syncTrips;
+tripButtons.forEach(b=>b.onclick=()=>{const c=chip(b.dataset.trip);c.checked=!c.checked;syncTrips();drawPlans();drawMonth()});
+chips.onchange=()=>{syncTrips();drawPlans();drawMonth()};
 document.querySelectorAll('[data-interest]').forEach(b=>b.addEventListener('click',()=>{
  const name=b.dataset.interest;
  if(name.endsWith(' plan'))interests.filter(i=>i.endsWith(' plan')).forEach(i=>{chip(i).checked=false});
@@ -103,7 +104,7 @@ const left=Math.round((Date.parse('2027-01-15')-Date.parse(new Intl.DateTimeForm
 if(!over){
  ticket.hidden=false;el('days').textContent=' '+(left<1?'tonight':left===1?'tomorrow':left+' days left');
  const seen=new Set([door]),watch=new IntersectionObserver(list=>{list.forEach(i=>i.isIntersecting?seen.add(i.target):seen.delete(i.target));ticket.classList.toggle('show',!seen.size)},{rootMargin:'-20% 0px'});
- [door,el('about'),el('next'),el('join'),document.querySelector('footer')].forEach(s=>watch.observe(s))
+ [door,el('about'),el('next'),el('calendar'),el('join'),document.querySelector('footer')].forEach(s=>watch.observe(s))
 }
 
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());
@@ -118,6 +119,26 @@ el('agenda').append(...(upcoming.length?upcoming.map(e=>{
 // Opens on the month of the next event.
 const firstMonth=+today.slice(0,4)*12+ +today.slice(5,7)-1;
 let shown=upcoming[0]?+upcoming[0].date.slice(0,4)*12+ +upcoming[0].date.slice(5,7)-1:firstMonth;
+// Plans have a target month, not a date. Saying yes adds them to the signup form.
+const wants=name=>!!chip(name)?.checked;
+function planRow([month,,title,what]){
+ const li=document.createElement('li'),b=document.createElement('button'),text=document.createElement('span'),small=document.createElement('small'),state=document.createElement('i');
+ small.textContent=what;text.append(title,small);b.type='button';b.setAttribute('aria-pressed',wants(title));b.dataset.plan=title;b.append(bold(label(month+'-01',{month:'short'})),text,state);li.append(b);return li
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-plan]');if(!b)return;
+ const name=b.dataset.plan,box=chip(name)||addChip(name),list=b.closest('ul').id;box.checked=!box.checked;
+ syncTrips();drawPlans();drawMonth();document.querySelector('#'+list+' [data-plan="'+name+'"]')?.focus({preventScroll:true})
+});
+let kind='Flagship';
+const kindButtons=[...document.querySelectorAll('[data-kind]')];
+kindButtons.forEach(b=>b.onclick=()=>{kind=b.dataset.kind;kindButtons.forEach(k=>k.setAttribute('aria-pressed',k===b));drawPlans()});
+const thisMonth=today.slice(0,7),open=plans.filter(p=>p[0]>=thisMonth);
+function drawPlans(){
+ el('plans').replaceChildren(...open.filter(p=>p[1]===kind).map(planRow));
+ const n=open.filter(p=>wants(p[2])).length,note=el('planned');note.textContent='';
+ if(n){const a=document.createElement('a');a.href='#join';a.textContent='Tell us you’re in';note.append(n+(n===1?' plan':' plans')+' picked. ',a)}
+}
 function drawMonth(){
  const y=Math.floor(shown/12),m=shown%12,key=y+'-'+String(m+1).padStart(2,'0'),grid=el('grid');
  el('month').textContent=label(key+'-01',{month:'long',year:'numeric'});grid.textContent='';
@@ -128,9 +149,11 @@ function drawMonth(){
   if(date<today)cell.classList.add('past');if(date===today)cell.classList.add('today');
   if(d===1)cell.style.gridColumnStart=lead+1;grid.append(cell)
  }
- el('prev').disabled=shown<=firstMonth;el('after').disabled=shown>=firstMonth+12
+ const aims=open.filter(p=>p[0]===key);
+ el('aim').textContent='Aiming for '+label(key+'-01',{month:'long'});el('aim').hidden=!aims.length;el('aiming').replaceChildren(...aims.map(planRow));
+ el('prev').disabled=shown<=firstMonth;el('after').disabled=shown>=firstMonth+14
 }
-el('prev').onclick=()=>{shown--;drawMonth()};el('after').onclick=()=>{shown++;drawMonth()};drawMonth();
+el('prev').onclick=()=>{shown--;drawMonth()};el('after').onclick=()=>{shown++;drawMonth()};drawMonth();drawPlans();
 
 if(ticketPage){
  document.querySelectorAll('[data-interest=Masquerade]').forEach(a=>{a.href=ticketPage;a.textContent='Get tickets'});
@@ -154,7 +177,8 @@ signup.onsubmit=async e=>{
  const data=new FormData(signup),get=k=>data.get(k).trim(),interests=data.getAll('interest');
  sending=true;signupStatus.textContent='Adding you…';
  try{
-  await save({name:get('name'),email:get('email'),contact:get('contact'),website:get('website'),interests});
+  // The list takes 20 choices at a time and merges them by email.
+  for(let i=0;i===0||i<interests.length;i+=20)await save({name:get('name'),email:get('email'),contact:get('contact'),website:get('website'),interests:interests.slice(i,i+20)});
   signup.classList.add('done');signupStatus.textContent='You’re on the list, '+get('name').split(' ')[0]+'. Bring someone. ';
   const share=document.createElement('button');share.type='button';share.textContent='Send it to a friend';share.onclick=()=>el('send').click();signupStatus.append(share);el('join').scrollIntoView()
  }catch{
