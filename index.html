@@ -12,7 +12,7 @@
 <meta property="og:title" content="ΛNTΛI | Get back to reality">
 <meta property="og:description" content="A SoCal based club for people who’d rather be there. Next up: Masquerade on the Bay, January 15.">
 <meta property="og:url" content="https://camsouza13.github.io/antai/">
-<meta property="og:image" content="https://camsouza13.github.io/antai/assets/share.jpg">
+<meta property="og:image" content="https://camsouza13.github.io/antai/assets/share.jpg?v=2026122103">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Masquerade on the Bay: a superyacht lit up at night and friends dancing">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="assets/antai-hand-gold.svg">
 <link rel="preload" href="assets/condensed.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2026122103">
 </head>
 <body>
 <div id="door">
@@ -37,7 +37,7 @@
 </div>
 <div id="public">
 <header class="bar"><button class="mark" aria-label="Back to the entrance"><img src="assets/antai-wordmark.svg" alt="ΛNTΛI" width="112" height="14"></button>
-<nav aria-label="Main"><a href="#next">Masquerade</a><a href="#trips">Trips</a><a href="#membership">Membership</a><a href="#questions">Questions</a></nav>
+<nav aria-label="Main"><a href="#next">Masquerade</a><a href="#calendar">Calendar</a><a href="#trips">Trips</a><a href="#membership">Membership</a></nav>
 <a href="#join" class="join">Join</a></header>
 <main>
 <section id="about">
@@ -46,14 +46,33 @@
 <p>A SoCal based club that gets you off your phone and out with people you’ll see again. Come alone.</p></div>
 </section>
 <section id="next">
-<picture><source media="(max-width:800px)" srcset="assets/masquerade-tall.jpg"><img src="assets/masquerade-wide.jpg" alt="A superyacht lit up at night, friends dancing with drinks in the air and a gold mask" loading="lazy"></picture>
+<picture><source media="(max-width:800px)" srcset="assets/masquerade-tall.jpg?v=2026122103"><img src="assets/masquerade-wide.jpg?v=2026122103" alt="A superyacht lit up at night, friends dancing with drinks in the air and a gold mask" loading="lazy"></picture>
 <h2>Masquerade<small>on the bay</small></h2>
 <div class="info"><p class="when"><time datetime="2027-01-15T19:00-08:00">Fri Jan 15</time><br>7 to 10 pm</p>
 <p>One yacht on San Diego Bay. 100+ people in masks. Catching Honey. Nobody knows who’s who.</p>
 <a href="#join" class="button" data-interest="Masquerade">Get on the list</a>
-<p class="extras"><a href="assets/masquerade.ics" download>Save the date</a><button type="button" id="send">Send to a friend</button><span role="status" id="send-status"></span></p></div>
+<p class="extras"><a href="assets/calendar.ics" download="ANTAI Masquerade.ics">Save the date</a><button type="button" id="send">Send to a friend</button><a href="assets/flyer.jpg?v=2026122103" download="ANTAI Masquerade flyer.jpg">Get the flyer</a><span role="status" id="send-status"></span></p></div>
+<dl class="know">
+<div><dt>Where</dt><dd>San Diego Bay. We send the dock to confirmed guests.</dd></div>
+<div><dt>Tickets</dt><dd>The list hears the price first.</dd></div>
+<div><dt>Wear</dt><dd>A mask.</dd></div>
+<div><dt>Coming alone</dt><dd>A host meets you at the dock and introduces you around.</dd></div>
+</dl>
 </section>
-<section id="idea"><img src="assets/walk.jpg" alt="Three surfers walking down an empty beach" loading="lazy"><p>Full group chat. <span>Empty weekend.</span></p></section>
+<section id="calendar">
+<h2>Calendar</h2>
+<div class="cal">
+<div><div class="cal-top"><h3 id="month" aria-live="polite"></h3><button type="button" id="prev" aria-label="Previous month"></button><button type="button" id="after" aria-label="Next month"></button></div>
+<div class="days" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+<div class="grid" id="grid"></div></div>
+<div class="agenda"><h3>Coming up</h3><ul id="agenda"></ul>
+<h3>Lining up now</h3>
+<ul class="soon"><li><b>Wed</b>Dawn paddle</li><li><b>Fri</b>Pickup volleyball</li><li><b>Sun</b>Coastal hike</li></ul>
+<p>Weekly plans for Locals. Dates land here once each one has a host.</p>
+<p class="cal-links"><a href="webcal://camsouza13.github.io/antai/assets/calendar.ics" class="button">Subscribe</a><a href="#join" data-interest="Local meetups">Tell me when they start</a></p></div>
+</div>
+</section>
+<section id="idea"><img src="assets/walk.jpg" alt="Three surfers walking down an empty beach" loading="lazy"><p>Get outside. <span>Get back to reality.</span></p></section>
 <section id="trips">
 <div class="lead"><h2>Where next</h2><p>In the works for 2027. Tap the ones you’d go on and we’ll set dates around you.</p></div>
 <ul tabindex="0" aria-label="Trips">
@@ -97,20 +116,22 @@
 <label>Name<input name="name" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
 <label>Instagram or phone, if you like<input name="contact" maxlength="60" autocomplete="off"></label>
+<label class="skip" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <button class="button">Count me in</button>
-<p class="fine">Opens an email to us, ready to send. Nothing is charged. <a href="privacy.html">Privacy</a></p>
+<p class="fine">We’ll contact you about ΛNTΛI plans. Tell us to stop any time. Nothing is charged. <a href="privacy.html">Privacy</a></p>
 <p role="status" id="signup-status"></p>
 </form>
 </section>
 </main>
 <footer>
 <div><p>SoCal based</p><p><a href="https://www.instagram.com/antaisocialclub/" rel="noopener" target="_blank">@antaisocialclub</a><br><a href="mailto:antaisocialclub@gmail.com">antaisocialclub@gmail.com</a></p>
-<p><a href="#next">Masquerade</a><br><a href="#trips">Trips</a><br><a href="#membership">Membership</a></p><p><a href="terms.html">Terms</a><br><a href="privacy.html">Privacy</a></p></div>
+<p><a href="#next">Masquerade</a><br><a href="#calendar">Calendar</a><br><a href="#trips">Trips</a><br><a href="#membership">Membership</a></p><p><a href="terms.html">Terms</a><br><a href="privacy.html">Privacy</a></p></div>
 <img src="assets/antai-lockup-gold.svg" alt="ΛNTΛI" width="2223" height="1512" loading="lazy">
 <p class="end">© 2026 ΛNTΛI. Photos via Unsplash, shown for mood.</p>
 </footer>
 <a id="ticket" href="#next" hidden><b>Masquerade</b><span>Fri Jan 15<em id="days"></em></span><strong>Get on the list</strong></a>
 </div>
 <div id="club" hidden></div>
-<script src="site.js"></script>
+<script src="events.js?v=2026122103"></script>
+<script src="site.js?v=2026122103"></script>
 </body></html>

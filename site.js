@@ -36,7 +36,7 @@ gate.onkeydown=e=>{if(e.key==='Escape')closeGate()};
 // envelope.bin holds the club pages as salt(16) + iv(12) + AES-GCM ciphertext.
 // The access code derives the key, so nothing readable ships in this repository.
 async function unlock(value){
- const response=await fetch('assets/envelope.bin');
+ const response=await fetch('assets/envelope.bin',{cache:'no-cache'});
  if(!response.ok)throw new Error('unavailable');
  const data=new Uint8Array(await response.arrayBuffer());
  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveKey']);
@@ -105,17 +105,62 @@ if(left>0){
  [door,el('about'),el('next'),el('join'),document.querySelector('footer')].forEach(s=>watch.observe(s))
 }
 
-// Opens a ready-to-send email, with a copy button for anyone without a mail app.
-signup.onsubmit=e=>{
- e.preventDefault();
- const data=new FormData(signup),want=data.getAll('interest').join(', ')||'Whatever’s next',contact=data.get('contact').trim();
- const note=['Name: '+data.get('name'),'Email: '+data.get('email'),contact&&'Instagram or phone: '+contact,'In for: '+want].filter(Boolean).join('\n');
- const address='antaisocialclub@gmail.com';
- location.href='mailto:'+address+'?subject='+encodeURIComponent('Count me in')+'&body='+encodeURIComponent(note);
- signupStatus.textContent='Your note is ready in your email app. Hit send and you’re in. Nothing opened? Send it to '+address+'. ';
- const copy=document.createElement('button');copy.type='button';copy.textContent='Copy note';
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(note);copy.textContent='Copied'}catch{copy.textContent='Couldn’t copy'}};
- signupStatus.append(copy)
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());
+const upcoming=events.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+const asDate=d=>new Date(d+'T12:00:00Z'),label=(d,o)=>asDate(d).toLocaleDateString('en-US',{timeZone:'UTC',...o});
+function eventLink(e,...parts){const a=document.createElement('a');a.href=e.link;a.append(...parts);return a}
+const bold=t=>{const b=document.createElement('b');b.textContent=t;return b};
+el('agenda').append(...(upcoming.length?upcoming.map(e=>{
+ const li=document.createElement('li'),text=document.createElement('span'),small=document.createElement('small');
+ small.textContent=e.time+'. '+e.place;text.append(e.title,small);li.append(eventLink(e,bold(label(e.date,{month:'short',day:'numeric'})),text));return li
+}):[Object.assign(document.createElement('li'),{textContent:'Next date soon. Get on the list to hear first.'})]));
+// Opens on the month of the next event.
+const firstMonth=+today.slice(0,4)*12+ +today.slice(5,7)-1;
+let shown=upcoming[0]?+upcoming[0].date.slice(0,4)*12+ +upcoming[0].date.slice(5,7)-1:firstMonth;
+function drawMonth(){
+ const y=Math.floor(shown/12),m=shown%12,key=y+'-'+String(m+1).padStart(2,'0'),grid=el('grid');
+ el('month').textContent=label(key+'-01',{month:'long',year:'numeric'});grid.textContent='';
+ const lead=asDate(key+'-01').getUTCDay(),count=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ for(let d=1;d<=count;d++){
+  const date=key+'-'+String(d).padStart(2,'0'),found=events.find(e=>e.date===date),cell=found?eventLink(found,String(d)):document.createElement('span');
+  if(found){const t=document.createElement('small');t.textContent=found.title;cell.append(t);cell.className='has';cell.setAttribute('aria-label',found.title+', '+label(date,{month:'long',day:'numeric'}))}else cell.textContent=d;
+  if(date<today)cell.classList.add('past');if(date===today)cell.classList.add('today');
+  if(d===1)cell.style.gridColumnStart=lead+1;grid.append(cell)
+ }
+ el('prev').disabled=shown<=firstMonth;el('after').disabled=shown>=firstMonth+12
+}
+el('prev').onclick=()=>{shown--;drawMonth()};el('after').onclick=()=>{shown++;drawMonth()};drawMonth();
+
+if(ticketPage){
+ document.querySelectorAll('[data-interest=Masquerade]').forEach(a=>{a.href=ticketPage;a.textContent='Get tickets'});
+ ticket.href=ticketPage;ticket.querySelector('strong').textContent='Get tickets'
+}
+
+// Where someone came from: ?from=flyer on a link, else the site that sent them.
+const listUrl='https://br-billowing-wildflower-bllx47b9-list.compute.c-17.us-east-1.aws.neon.tech/';
+let source='direct';
+try{
+ source=sessionStorage.source||new URLSearchParams(location.search).get('from')||(document.referrer&&new URL(document.referrer).host!==location.host?new URL(document.referrer).host:'direct');
+ if(!sessionStorage.source){sessionStorage.source=source;save({visit:true}).catch(()=>{})}
+}catch{}
+async function save(data){
+ const r=await fetch(listUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,source}),keepalive:true});
+ if(!r.ok)throw new Error('not saved')
+}
+let sending=false;
+signup.onsubmit=async e=>{
+ e.preventDefault();if(sending)return;
+ const data=new FormData(signup),get=k=>data.get(k).trim(),interests=data.getAll('interest');
+ sending=true;signupStatus.textContent='Adding you…';
+ try{
+  await save({name:get('name'),email:get('email'),contact:get('contact'),website:get('website'),interests});
+  signup.classList.add('done');signupStatus.textContent='You’re on the list, '+get('name').split(' ')[0]+'. Bring someone. ';
+  const share=document.createElement('button');share.type='button';share.textContent='Send it to a friend';share.onclick=()=>el('send').click();signupStatus.append(share);el('join').scrollIntoView()
+ }catch{
+  const note='Name: '+get('name')+'\nEmail: '+get('email')+(get('contact')?'\nInstagram or phone: '+get('contact'):'')+(interests.length?'\nIn for: '+interests.join(', '):''),mail=document.createElement('a');
+  mail.href='mailto:antaisocialclub@gmail.com?subject='+encodeURIComponent('Count me in')+'&body='+encodeURIComponent(note);mail.textContent='email it to us';
+  signupStatus.textContent='That didn’t save. Try again, or ';signupStatus.append(mail,'.')
+ }finally{sending=false}
 };
 
 if(location.hash==='#club')openGate();
