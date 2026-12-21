@@ -21,7 +21,7 @@ palm.onpointerdown=e=>{
 };
 palm.onpointerup=palm.onpointercancel=palm.onlostpointercapture=cancel;
 palm.oncontextmenu=e=>e.preventDefault();
-el('cue').onclick=()=>palm.click();
+el('cue').querySelector('button').onclick=()=>palm.click();
 palm.onclick=e=>{
  if(held){held=false;return}
  if(door.classList.contains('open')){closeGate();return}
@@ -63,11 +63,10 @@ gate.onsubmit=async e=>{
   gateStatus.textContent=err.name==='OperationError'?'That code didn’t work.':'Couldn’t check the code. Try again.';code.select()
  }finally{busy=false}
 };
-const scenes=[...document.querySelectorAll('.strip button')];
-scenes.forEach((b,i)=>b.onclick=()=>{
- el('about').dataset.scene=i; scenes.forEach(x=>x.setAttribute('aria-pressed',x===b))
-});
 // Any trip, plan or event button fills in the signup form it links to.
+const trips=[...document.querySelectorAll('#trips li a')];
+const show=a=>trips.forEach(t=>t.classList.toggle('on',t===a));
+trips.forEach(a=>{a.onpointerenter=a.onfocus=()=>show(a)});show(trips[0]);
 const signup=el('signup'),signupStatus=el('signup-status');
 document.querySelectorAll('[data-interest]').forEach(b=>b.addEventListener('click',()=>{el('interest').value=b.dataset.interest}));
 // Opens a ready-to-send email, with a copy button for anyone without a mail app.
@@ -78,7 +77,7 @@ signup.onsubmit=e=>{
  const address='antaisocialclub@gmail.com';
  location.href='mailto:'+address+'?subject='+encodeURIComponent('Count me in: '+data.interest)+'&body='+encodeURIComponent(note);
  signupStatus.textContent='Your note is ready in your email app. Hit send and you’re in. Nothing opened? Send it to '+address+'. ';
- const copy=document.createElement('button');copy.type='button';copy.className='line';copy.textContent='Copy note';
+ const copy=document.createElement('button');copy.type='button';copy.textContent='Copy note';
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(note);copy.textContent='Copied'}catch{copy.textContent='Couldn’t copy'}};
  signupStatus.append(copy)
 };
