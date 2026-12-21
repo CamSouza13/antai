@@ -98,9 +98,10 @@ el('send').onclick=async()=>{
 };
 
 // The event bar shows between the event and the form, and retires itself after the night.
-const ticket=el('ticket'),left=Math.ceil((Date.parse('2027-01-15T19:00:00-08:00')-Date.now())/864e5);
-if(left>0){
- ticket.hidden=false;el('days').textContent=' '+(left===1?'1 day left':left+' days left');
+const ticket=el('ticket'),over=Date.now()>Date.parse('2027-01-15T19:00:00-08:00');
+const left=Math.round((Date.parse('2027-01-15')-Date.parse(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date())))/864e5);
+if(!over){
+ ticket.hidden=false;el('days').textContent=' '+(left<1?'tonight':left===1?'tomorrow':left+' days left');
  const seen=new Set([door]),watch=new IntersectionObserver(list=>{list.forEach(i=>i.isIntersecting?seen.add(i.target):seen.delete(i.target));ticket.classList.toggle('show',!seen.size)},{rootMargin:'-20% 0px'});
  [door,el('about'),el('next'),el('join'),document.querySelector('footer')].forEach(s=>watch.observe(s))
 }
