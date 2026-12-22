@@ -91,7 +91,7 @@ function pick(tab){tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-select
 tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
 
 el('send').onclick=async()=>{
- const url='https://camsouza13.github.io/antai/#next',text='Masquerade on the Bay. Friday, January 15. You’re coming.';
+ const url='https://camsouza13.github.io/antai/#next',text='Masquerade on the Bay, Friday, January 15. Want to come?';
  try{
   if(navigator.share)await navigator.share({title:'Masquerade on the Bay',text,url});
   else{await navigator.clipboard.writeText(text+' '+url);el('send-status').textContent='Link copied'}
@@ -115,7 +115,7 @@ const bold=t=>{const b=document.createElement('b');b.textContent=t;return b};
 el('agenda').append(...(upcoming.length?upcoming.map(e=>{
  const li=document.createElement('li'),text=document.createElement('span'),small=document.createElement('small');
  small.textContent=e.time+'. '+e.place;text.append(e.title,small);li.append(eventLink(e,bold(label(e.date,{month:'short',day:'numeric'})),text));return li
-}):[Object.assign(document.createElement('li'),{textContent:'Next date soon. Get on the list to hear first.'})]));
+}):[Object.assign(document.createElement('li'),{textContent:'No dates yet. Join the list and we’ll email you.'})]));
 // Opens on the month of the next event.
 const firstMonth=+today.slice(0,4)*12+ +today.slice(5,7)-1;
 let shown=upcoming[0]?+upcoming[0].date.slice(0,4)*12+ +upcoming[0].date.slice(5,7)-1:firstMonth;
@@ -165,7 +165,7 @@ function drawMonth(){
  const day=open.filter(p=>p[0]<=pickedDay&&p[1]>=pickedDay);
  el('day-name').textContent=day.length?label(pickedDay,{weekday:'long',month:'long',day:'numeric'}):'';el('day').replaceChildren(...day.map(p=>planRow(p)));el('day-box').hidden=!day.length;
  const aims=open.filter(p=>p[0].slice(0,7)<=key&&p[1].slice(0,7)>=key);
- el('aim').textContent='Aiming for '+label(key+'-01',{month:'long'});el('aim').hidden=!aims.length;el('aiming').replaceChildren(...aims.map(p=>planRow(p)));
+ el('aim').textContent='Planned for '+label(key+'-01',{month:'long'});el('aim').hidden=!aims.length;el('aiming').replaceChildren(...aims.map(p=>planRow(p)));
  el('prev').disabled=shown<=firstMonth;el('after').disabled=shown>=firstMonth+14
 }
 el('prev').onclick=()=>{shown--;pickedDay='';drawMonth()};el('after').onclick=()=>{shown++;pickedDay='';drawMonth()};
@@ -199,7 +199,7 @@ signup.onsubmit=async e=>{
  try{
   // The list takes 20 choices at a time and merges them by email.
   for(let i=0;i===0||i<interests.length;i+=20)await save({name:get('name'),email:get('email'),contact:get('contact'),website:get('website'),interests:interests.slice(i,i+20)});
-  signup.classList.add('done');signupStatus.textContent='You’re on the list, '+get('name').split(' ')[0]+'. Bring someone. ';
+  signup.classList.add('done');signupStatus.textContent='You’re on the list, '+get('name').split(' ')[0]+'. ';
   const share=document.createElement('button');share.type='button';share.textContent='Send it to a friend';share.onclick=()=>el('send').click();signupStatus.append(share);el('join').scrollIntoView()
  }catch{
   const note='Name: '+get('name')+'\nEmail: '+get('email')+(get('contact')?'\nInstagram or phone: '+get('contact'):'')+(interests.length?'\nIn for: '+interests.join(', '):''),mail=document.createElement('a');
