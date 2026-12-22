@@ -12,7 +12,7 @@
 <meta property="og:title" content="ΛNTΛI | Get back to reality">
 <meta property="og:description" content="A SoCal based club for people who’d rather be there. Next up: Masquerade on the Bay, January 15.">
 <meta property="og:url" content="https://camsouza13.github.io/antai/">
-<meta property="og:image" content="https://camsouza13.github.io/antai/assets/share.jpg?v=2026122107">
+<meta property="og:image" content="https://camsouza13.github.io/antai/assets/share.jpg?v=2026122108">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Masquerade on the Bay: a superyacht lit up at night and friends dancing">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="assets/antai-hand-gold.svg">
 <link rel="preload" href="assets/condensed.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2026122107">
+<link rel="stylesheet" href="style.css?v=2026122108">
 </head>
 <body>
 <div id="door">
@@ -46,12 +46,12 @@
 <p>A SoCal based club that gets you off your phone and out with people you’ll see again. Come alone.</p></div>
 </section>
 <section id="next">
-<picture><source media="(max-width:800px)" srcset="assets/masquerade-tall.jpg?v=2026122107"><img src="assets/masquerade-wide.jpg?v=2026122105" alt="A superyacht lit up at night, friends dancing with drinks in the air and a gold mask" loading="lazy"></picture>
+<picture><source media="(max-width:800px)" srcset="assets/masquerade-tall.jpg?v=2026122108"><img src="assets/masquerade-wide.jpg?v=2026122105" alt="A superyacht lit up at night, friends dancing with drinks in the air and a gold mask" loading="lazy"></picture>
 <h2>Masquerade<small>on the bay</small></h2>
 <div class="info"><p class="when"><time datetime="2027-01-15T19:00-08:00">Fri Jan 15</time><br>7 to 10 pm</p>
 <p>One private yacht on San Diego Bay. Fewer than 50 people in masks. Catching Honey. Nobody knows who’s who.</p>
 <a href="#join" class="button" data-interest="Masquerade">Get on the list</a>
-<p class="extras"><a href="assets/calendar.ics" download="ANTAI Masquerade.ics">Save the date</a><button type="button" id="send">Send to a friend</button><a href="assets/flyer.jpg?v=2026122107" download="ANTAI Masquerade flyer.jpg">Get the flyer</a><span role="status" id="send-status"></span></p></div>
+<p class="extras"><a href="assets/calendar.ics" download="ANTAI Masquerade.ics">Save the date</a><button type="button" id="send">Send to a friend</button><a href="assets/flyer.jpg?v=2026122108" download="ANTAI Masquerade flyer.jpg">Get the flyer</a><span role="status" id="send-status"></span></p></div>
 <dl class="know">
 <div><dt>Where</dt><dd>San Diego Bay. We send the dock to confirmed guests.</dd></div>
 <div><dt>Tickets</dt><dd>The list hears the price first.</dd></div>
@@ -66,7 +66,9 @@
 <div class="cal">
 <div><div class="cal-top"><h3 id="month" aria-live="polite"></h3><button type="button" id="prev" aria-label="Previous month"></button><button type="button" id="after" aria-label="Next month"></button></div>
 <div class="days" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
-<div class="grid" id="grid"></div></div>
+<div class="grid" id="grid"></div>
+<p class="key"><span class="booked">Confirmed</span><span>Planned. The date can move.</span></p>
+<div class="agenda" id="day-box" aria-live="polite" hidden><h3 id="day-name"></h3><ul id="day" class="aiming"></ul></div></div>
 <div class="agenda"><h3>Coming up</h3><ul id="agenda"></ul>
 <h3 id="aim"></h3><ul id="aiming" class="aiming"></ul>
 <h3>Every week</h3>
@@ -74,7 +76,7 @@
 <p>Weekly plans for Locals. They start once each one has a host.</p>
 <p class="cal-links"><a href="webcal://camsouza13.github.io/antai/assets/calendar.ics" class="button">Subscribe</a><a href="#join" data-interest="Local meetups">Tell me when they start</a></p></div>
 </div>
-<div class="year"><h3>The whole list</h3><p>These are plans, not bookings. Tell us which ones you’d show up for and those get dates first.</p>
+<div class="year"><h3>The whole list</h3><p>These are target dates, not bookings. Tell us which ones you’d show up for and those get booked first.</p>
 <div class="tabs kinds" role="group" aria-label="Show"><button type="button" data-kind="Flagship" aria-pressed="true">Flagships</button><button type="button" data-kind="Trip" aria-pressed="false">Big trips</button><button type="button" data-kind="Local" aria-pressed="false">Local</button></div>
 <ul id="plans"></ul><p class="picked" role="status" id="planned"></p></div>
 </section>
@@ -140,6 +142,6 @@
 <a id="ticket" href="#next" hidden><b>Masquerade</b><span>Fri Jan 15<em id="days"></em></span><strong>Get on the list</strong></a>
 </div>
 <div id="club" hidden></div>
-<script src="events.js?v=2026122107"></script>
-<script src="site.js?v=2026122107"></script>
+<script src="events.js?v=2026122108"></script>
+<script src="site.js?v=2026122108"></script>
 </body></html>

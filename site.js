@@ -119,11 +119,15 @@ el('agenda').append(...(upcoming.length?upcoming.map(e=>{
 // Opens on the month of the next event.
 const firstMonth=+today.slice(0,4)*12+ +today.slice(5,7)-1;
 let shown=upcoming[0]?+upcoming[0].date.slice(0,4)*12+ +upcoming[0].date.slice(5,7)-1:firstMonth;
-// Plans have a target month, not a date. Saying yes adds them to the signup form.
+// Plans have target dates, not bookings. Saying yes adds them to the signup form.
+const short=(d,o)=>label(d,{month:'short',day:'numeric',...o});
+const span=([from,to])=>from===to?short(from):short(from)+' to '+(from.slice(0,7)===to.slice(0,7)?+to.slice(8):short(to));
 const wants=name=>!!chip(name)?.checked;
-function planRow([month,,title,what]){
+// dated: the row already shows its first day in front.
+function planRow(plan,dated){
+ const [from,to,,title,what]=plan;
  const li=document.createElement('li'),b=document.createElement('button'),text=document.createElement('span'),small=document.createElement('small'),state=document.createElement('i');
- small.textContent=what;text.append(title,small);b.type='button';b.setAttribute('aria-pressed',wants(title));b.dataset.plan=title;b.append(bold(label(month+'-01',{month:'short'})),text,state);li.append(b);return li
+ small.textContent=(dated&&from===to?'':span(plan)+'. ')+what;text.append(title,small);b.type='button';b.setAttribute('aria-pressed',wants(title));b.dataset.plan=title;b.append(bold(short(from)),text,state);li.append(b);return li
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-plan]');if(!b)return;
@@ -133,10 +137,11 @@ document.addEventListener('click',e=>{
 let kind='Flagship';
 const kindButtons=[...document.querySelectorAll('[data-kind]')];
 kindButtons.forEach(b=>b.onclick=()=>{kind=b.dataset.kind;kindButtons.forEach(k=>k.setAttribute('aria-pressed',k===b));drawPlans()});
-const thisMonth=today.slice(0,7),open=plans.filter(p=>p[0]>=thisMonth);
+const open=plans.filter(p=>p[1]>=today);
+let pickedDay='';
 function drawPlans(){
- el('plans').replaceChildren(...open.filter(p=>p[1]===kind).map(planRow));
- const n=open.filter(p=>wants(p[2])).length,note=el('planned');note.textContent='';
+ el('plans').replaceChildren(...open.filter(p=>p[2]===kind).map(p=>planRow(p,true)));
+ const n=open.filter(p=>wants(p[3])).length,note=el('planned');note.textContent='';
  if(n){const a=document.createElement('a');a.href='#join';a.textContent='Tell us you’re in';note.append(n+(n===1?' plan':' plans')+' picked. ',a)}
 }
 function drawMonth(){
@@ -144,16 +149,31 @@ function drawMonth(){
  el('month').textContent=label(key+'-01',{month:'long',year:'numeric'});grid.textContent='';
  const lead=asDate(key+'-01').getUTCDay(),count=new Date(Date.UTC(y,m+1,0)).getUTCDate();
  for(let d=1;d<=count;d++){
-  const date=key+'-'+String(d).padStart(2,'0'),found=events.find(e=>e.date===date),cell=found?eventLink(found,String(d)):document.createElement('span');
-  if(found){const t=document.createElement('small');t.textContent=found.title;cell.append(t);cell.className='has';cell.setAttribute('aria-label',found.title+', '+label(date,{month:'long',day:'numeric'}))}else cell.textContent=d;
+  const date=key+'-'+String(d).padStart(2,'0'),found=events.find(e=>e.date===date),here=open.filter(p=>p[0]<=date&&p[1]>=date);
+  const cell=found?eventLink(found,String(d)):document.createElement(here.length?'button':'span'),note=t=>{const n=document.createElement('small');n.textContent=t;cell.append(n)};
+  if(found){note(found.title);cell.className='has';cell.setAttribute('aria-label',found.title+', '+label(date,{month:'long',day:'numeric'}))}else cell.textContent=d;
+  if(!found&&here.length){
+   // A trip prints its name on its first day and again at the start of each week.
+   here.forEach(p=>{if(p[0]===date||d===1||(lead+d-1)%7===0)note(p[3])});
+   cell.type='button';cell.className='plan';cell.dataset.day=date;cell.setAttribute('aria-pressed',date===pickedDay);
+   if(here.some(p=>wants(p[3])))cell.classList.add('mine');
+   cell.setAttribute('aria-label',label(date,{month:'long',day:'numeric'})+', planned: '+here.map(p=>p[3]).join(', '))
+  }
   if(date<today)cell.classList.add('past');if(date===today)cell.classList.add('today');
   if(d===1)cell.style.gridColumnStart=lead+1;grid.append(cell)
  }
- const aims=open.filter(p=>p[0]===key);
- el('aim').textContent='Aiming for '+label(key+'-01',{month:'long'});el('aim').hidden=!aims.length;el('aiming').replaceChildren(...aims.map(planRow));
+ const day=open.filter(p=>p[0]<=pickedDay&&p[1]>=pickedDay);
+ el('day-name').textContent=day.length?label(pickedDay,{weekday:'long',month:'long',day:'numeric'}):'';el('day').replaceChildren(...day.map(p=>planRow(p)));el('day-box').hidden=!day.length;
+ const aims=open.filter(p=>p[0].slice(0,7)<=key&&p[1].slice(0,7)>=key);
+ el('aim').textContent='Aiming for '+label(key+'-01',{month:'long'});el('aim').hidden=!aims.length;el('aiming').replaceChildren(...aims.map(p=>planRow(p)));
  el('prev').disabled=shown<=firstMonth;el('after').disabled=shown>=firstMonth+14
 }
-el('prev').onclick=()=>{shown--;drawMonth()};el('after').onclick=()=>{shown++;drawMonth()};drawMonth();drawPlans();
+el('prev').onclick=()=>{shown--;pickedDay='';drawMonth()};el('after').onclick=()=>{shown++;pickedDay='';drawMonth()};
+el('grid').onclick=e=>{
+ const b=e.target.closest('[data-day]');if(!b)return;
+ pickedDay=pickedDay===b.dataset.day?'':b.dataset.day;drawMonth();el('grid').querySelector('[data-day="'+b.dataset.day+'"]').focus({preventScroll:true})
+};
+drawMonth();drawPlans();
 
 if(ticketPage){
  document.querySelectorAll('[data-interest=Masquerade]').forEach(a=>{a.href=ticketPage;a.textContent='Get tickets'});
